@@ -1,0 +1,9 @@
+{
+  "appId": "com.ayan.englishmaster",
+  "appName": "ENGLISH MASTER",
+  "webDir": "dist",
+  "backgroundColor": "#14532d",
+  "android": {
+    "allowMixedContent": false
+  }
+}

@@ -1,0 +1,177 @@
+/* Font: device-এর নিজের Bangla font আগে (Hind Siliguri / Noto Sans Bengali
+   থাকলে সেটাই), না থাকলে system font — বাইরের Google Fonts load-এর অপেক্ষা নেই,
+   offline/ধীর network-এও লেখা সঙ্গে সঙ্গে দেখা যায়। */
+@import "tailwindcss";
+/* safe-area utilities (Capacitor notch/status bar) */
+@utility pt-safe { padding-top: env(safe-area-inset-top); }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Baloo Da 2", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-body: "Hind Siliguri", "Noto Sans Bengali", "Baloo Da 2", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f7fbf4;
+  --surface: #ffffff;
+  --surface-alt: #e8f5e9;
+  --text: #1a2e1a;
+  --dim: #42584a;
+  --border: #d9ead9;
+  --accent: #15803d;
+  --accent-dark: #14532d;
+  --on-accent: #ffffff;
+  --amber: #b45309;
+  --sky: #0369a1;
+  --coral: #be123c;
+  --radius: 20px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a10;
+    --surface: #1a2b1d;
+    --surface-alt: #24382a;
+    --text: #eef7ee;
+    --dim: #b7d0bc;
+    --border: #2f4a36;
+    --accent: #22c55e;
+    --accent-dark: #4ade80;
+    --amber: #fbbf24;
+    --sky: #38bdf8;
+    --coral: #fb7185;
+    --on-accent: #06240f;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Chunky playful button with a bottom edge, Duolingo-like but calmer */
+.btn-chunky {
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-chunky:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+.btn-chunky:disabled {
+  opacity: 0.55;
+  transform: none;
+}
+
+.card-soft {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop-in {
+  animation: pop-in 0.3s ease both;
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.bounce-soft {
+  animation: bounce-soft 1.6s ease-in-out infinite;
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.shake-x {
+  animation: shake-x 0.3s ease;
+}
+
+/* Flashcard flip */
+.flip-wrap {
+  perspective: 1200px;
+}
+.flip-inner {
+  transition: transform 0.5s cubic-bezier(0.4, 0.1, 0.2, 1);
+  transform-style: preserve-3d;
+  position: relative;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  position: absolute;
+  inset: 0;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop-in, .bounce-soft, .shake-x { animation: none; }
+  .flip-inner { transition: none; }
+  .btn-chunky { transition: none; }
+}
+
+/* Keyboard/touch focus স্পষ্ট দেখা যাক */
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* Dark mode-এ হালকা amber/sky/coral বোতামে গাঢ় লেখা (contrast) */
+@media (prefers-color-scheme: dark) {
+  [class*="bg-[var(--amber)]"],
+  [class*="bg-[var(--sky)]"],
+  [class*="bg-[var(--coral)]"] {
+    color: #140f04;
+  }
+}
